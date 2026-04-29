@@ -139,7 +139,7 @@ Once your MCP server is connected to Claude Desktop, you can ask questions like:
 4. Copy the API Key
 
 ### Sonarr API Key
-1. Open Sonarr in your browser  
+1. Open Sonarr in your browser
 2. Go to Settings > General
 3. Find the "API Key" section
 4. Copy the API Key
@@ -151,6 +151,44 @@ The package provides a command-line interface:
 - `radarr-sonarr-mcp configure` - Run configuration wizard
 - `radarr-sonarr-mcp start` - Start the MCP server
 - `radarr-sonarr-mcp status` - Show the current configuration
+
+## Docker Setup
+
+You can run the Radarr/Sonarr MCP Server using Docker for easier deployment and persistence.
+
+### Using Docker Compose
+
+Create a `docker-compose.yml` file:
+
+```yaml
+version: '3.8'
+
+services:
+  radarr-sonarr-mcp:
+    image: ghcr.io/yourusername/radarr-sonarr-mcp:latest
+    container_name: radarr-sonarr-mcp
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./config:/app/config
+    environment:
+      - TZ=UTC
+    restart: unless-stopped
+```
+
+### Initial Configuration via Docker
+
+If you haven't configured the server yet, you can run the configuration wizard inside the container:
+
+```bash
+docker exec -it radarr-sonarr-mcp radarr-sonarr-mcp configure --config /app/config/config.json
+```
+
+Or you can manually place a `config.json` file in your local `./config` directory before starting the container.
+
+### Persistence
+
+The application stores its settings in `/app/config/config.json`. By mounting a local directory to `/app/config`, your configuration will persist across container updates and restarts.
 
 ## Development
 
